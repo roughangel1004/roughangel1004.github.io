@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free one-page sample audit: brightland.co (WCAG 2.2 AA) | RoughAngel</title>
-<meta name="description" content="A free one-page sample WCAG 2.2 AA accessibility audit of brightland.co: 7 real issues with exact elements, measured evidence and copy-paste fixes.">
+<title>Free one-page sample audit: Sample DTC Pantry Store (US Shopify) — WCAG 2.2 AA | RoughAngel</title>
+<meta name="description" content="A free one-page sample WCAG 2.2 AA accessibility audit of an anonymized sample US Shopify pantry store (example-pantry-store.example): 7 real issues with exact elements, measured evidence and copy-paste fixes.">
 <link rel="canonical" href="https://roughangel1004.github.io/wcag-audit/sample-report/">
-<meta property="og:title" content="Free one-page sample audit: brightland.co (WCAG 2.2 AA)">
+<meta property="og:title" content="Free one-page sample audit: Sample DTC Pantry Store (US Shopify) — WCAG 2.2 AA">
 <meta property="og:description" content="7 real WCAG 2.2 AA issues with exact elements, measured evidence and fixes.">
 <meta property="og:url" content="https://roughangel1004.github.io/wcag-audit/sample-report/">
 <meta property="og:image" content="https://roughangel1004.github.io/wcag-audit/sample-report/assets/homepage.jpg">
@@ -88,11 +88,11 @@
   <header class="top">
     <div>
       <p class="eyebrow">Free one-page sample audit · WCAG 2.2 Level AA</p>
-      <h1>brightland.co — accessibility sample</h1>
-      <p class="meta"><strong>Prepared by RoughAngel</strong> (independent web accessibility audits) · 21 December 2026 · Public pages only · Not affiliated with Brightland · Not legal advice</p>
+      <h1>Sample DTC Pantry Store (US Shopify) — accessibility sample</h1>
+      <p class="meta"><strong>Prepared by RoughAngel</strong> (independent web accessibility audits) · 21 December 2026 · Public pages only · Brand and domain anonymized · Not affiliated with the store shown · Not legal advice</p>
     </div>
     <div class="actions no-print">
-      <a class="btn primary" href="brightland-sample-audit.pdf">Download PDF</a>
+      <a class="btn primary" href="sample-store-audit.pdf">Download PDF</a>
       <a class="btn" href="../">Service &amp; pricing</a>
     </div>
   </header>
@@ -100,7 +100,7 @@
   <div class="scope">
     <div class="box">
       <h2>What we tested</h2>
-      <p><strong>Pages:</strong> <code>https://brightland.co/</code> (homepage) and <code>https://brightland.co/products/alive</code> (one product page), 21 Dec 2026, 1440×900 desktop Chrome 131 plus mobile viewport checks.</p>
+      <p><strong>Pages:</strong> <code>https://example-pantry-store.example/</code> (homepage) and <code>https://example-pantry-store.example/products/olive-oil</code> (one product page), 21 Dec 2026, 1440×900 desktop Chrome 131 plus mobile viewport checks.</p>
       <p><strong>Method:</strong> axe-core 4.10.2 automated WCAG 2.0/2.1/2.2 A+AA rules, manual DOM checks (alt, labels, ARIA, lists, viewport), and a 20-stop keyboard Tab walk.</p>
       <p><strong>Not covered in this sample:</strong> checkout, logged-in account, screen-reader user session, manual video-caption review, other templates.</p>
     </div>
@@ -122,7 +122,7 @@
 
   <h2 id="findings">Findings</h2>
   <table>
-    <caption>Seven distinct WCAG 2.2 AA issues on brightland.co (homepage unless marked “product page”). Selectors and values are as observed on 21 Dec 2026.</caption>
+    <caption>Seven distinct WCAG 2.2 AA issues on the sample DTC pantry store (homepage unless marked “product page”). Selectors and values are as observed on 21 Dec 2026.</caption>
     <colgroup>
       <col style="width:5%"><col style="width:20%"><col style="width:32%"><col style="width:20%"><col style="width:23%">
     </colgroup>
@@ -153,16 +153,16 @@
       <tr>
         <th scope="row" class="id">B3</th>
         <td><strong>Five UGC video poster images without alt</strong><br>WCAG 1.1.1 Non-text Content (A)<br><span class="badge crit">Critical</span></td>
-        <td>Five <code>&lt;img&gt;</code> elements inside <code>video</code> previews in the “Join the Brightland Table” UGC carousel (e.g. <code>preview_images/47911fcf…thumbnail…jpg</code>) have no <code>alt</code> attribute. The five videos are autoplay+muted with 0 caption tracks — flag for manual review (1.2.2).<img class="thumb tall" src="assets/ugc-video.jpg" width="216" height="385" alt="Screenshot of one UGC video card showing a salad being dressed with olive oil."></td>
+        <td>Five <code>&lt;img&gt;</code> elements inside <code>video</code> previews in the “Join the Pantry Table” UGC carousel (e.g. <code>preview_images/47911fcf…thumbnail…jpg</code>) have no <code>alt</code> attribute. The five videos are autoplay+muted with 0 caption tracks — flag for manual review (1.2.2).<img class="thumb tall" src="assets/ugc-video.jpg" width="216" height="385" alt="Screenshot of one UGC video card showing a salad being dressed with olive oil."></td>
         <td>Screen-reader users hear a file name or “graphic” instead of useful context; captions for the videos need a manual check.</td>
         <td>If decorative, add <code>alt=""</code>; otherwise describe the video (“Olive oil poured over a citrus salad”). Add captions to the five videos.</td>
       </tr>
       <tr>
         <th scope="row" class="id">B4</th>
         <td><strong>Two links have no accessible name</strong><br>WCAG 2.4.4 Link Purpose (A) / 4.1.2 (A)<br><span class="badge ser">Serious</span></td>
-        <td>1) <code>&lt;a href="/collections/oils-vinegars" class="fc2__promo …"&gt;</code> holds only an image with empty alt.<br>2) Footer logo <code>&lt;a href="https://brightland.co/"&gt;</code> holds an image with no alt/text.<br>Both are in the tab order. Same footer link on product page.</td>
+        <td>1) <code>&lt;a href="/collections/oils-vinegars" class="fc2__promo …"&gt;</code> holds only an image with empty alt.<br>2) Footer logo <code>&lt;a href="https://example-pantry-store.example/"&gt;</code> holds an image with no alt/text.<br>Both are in the tab order. Same footer link on product page.</td>
         <td>Screen-reader users hear “link” with no destination. Sighted keyboard users see a focus ring on nothing meaningful.</td>
-        <td>Add <code>aria-label</code> or visually hidden text: e.g. <code>aria-label="Shop olive oils and vinegars"</code> and <code>aria-label="Brightland home"</code>.</td>
+        <td>Add <code>aria-label</code> or visually hidden text: e.g. <code>aria-label="Shop olive oils and vinegars"</code> and <code>aria-label="Sample store home"</code>.</td>
       </tr>
       <tr>
         <th scope="row" class="id">B5</th>
