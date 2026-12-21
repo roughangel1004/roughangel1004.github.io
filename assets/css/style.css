@@ -490,6 +490,20 @@ details.faq-item[open] summary::after { content: "–"; color: var(--accent-stro
 .resource-cta { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 0.9rem; color: var(--accent-strong); }
 .resources-note { margin: 12px 0 0; font-size: 0.76rem; color: var(--muted); }
 
+/* ---------- Product CTA (pet sitting kit) ---------- */
+.kit-cta-wrap { margin: 36px 0 8px; }
+.kit-cta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: space-between;
+  padding: 26px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent-2) 35%, var(--border));
+  background: linear-gradient(135deg, var(--accent-soft-2) 0%, var(--surface) 55%, var(--accent-soft) 100%);
+  box-shadow: var(--shadow-md);
+}
+.kit-cta-copy { flex: 1 1 320px; min-width: 0; }
+.kit-cta h2 { margin: 10px 0 8px; font-size: clamp(1.25rem, 2.4vw, 1.55rem); }
+.kit-cta p { margin: 0; color: var(--text-2); max-width: 640px; }
+.kit-cta .btn { flex: 0 0 auto; }
+@media (max-width: 640px) { .kit-cta .btn { width: 100%; } }
+
 /* ---------- Related tools ---------- */
 .related { padding: 36px 0 12px; }
 .related-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
