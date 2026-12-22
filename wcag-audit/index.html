@@ -22,6 +22,7 @@
   "serviceType": "WCAG 2.2 AA web accessibility audit",
   "makesOffer": [
     {"@type": "Offer", "name": "Free 3-issue check", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "48-Hour Accessibility Quick Check (WCAG 2.2 AA) — 1 Page, Human-Tested", "price": "99", "priceCurrency": "USD", "url": "https://roughangel.gumroad.com/l/48-hour-accessibility-quick-check"},
     {"@type": "Offer", "name": "Storewide Audit", "price": "450", "priceCurrency": "USD"},
     {"@type": "Offer", "name": "Complete Audit", "price": "900", "priceCurrency": "USD"},
     {"@type": "Offer", "name": "Re-test after fixes", "price": "150", "priceCurrency": "USD"}
@@ -78,6 +79,13 @@
   .kicker{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
   .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+  .grid4 .card{padding:18px;font-size:.9rem;line-height:1.5}
+  .grid4 .card h3{font-size:1.08rem}
+  .grid4 .card .price{font-size:1.75rem}
+  .grid4 .card li{margin:.3em 0}
+  .grid4 .card .tag{font-size:.7rem;padding:3px 8px;margin-bottom:4px}
+  .credit-note{display:block;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:600;line-height:1.35}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .card h3{margin-top:0}
   .card p:last-child{margin-bottom:0}
@@ -117,8 +125,11 @@
   footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.9rem}
   footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
   footer a{color:var(--muted)}
+  @media (max-width:1000px){
+    .grid4{grid-template-columns:repeat(2,1fr)}
+  }
   @media (max-width:860px){
-    .grid2,.grid3,.steps,.sample-card{grid-template-columns:1fr}
+    .grid2,.grid3,.grid4,.steps,.sample-card{grid-template-columns:1fr}
     .checks{grid-template-columns:1fr}
     .hero{padding:42px 0 28px}
     header.site{position:static}
@@ -218,21 +229,25 @@
     <div class="wrap">
       <p class="kicker">Pricing</p>
       <h2 id="pricing-title">Fixed prices, agreed in writing before any work starts.</h2>
-      <div class="grid3">
-        <article class="card">
-          <h3>Free 3-issue check</h3>
-          <p class="price">$0</p>
-          <p class="small muted">For a quick, honest look at one key page.</p>
-          <ul>
-            <li>One page of your choice (home, product or pricing)</li>
-            <li>3 real issues with WCAG criterion and evidence</li>
-            <li>A fixed quote if you want the full audit</li>
-            <li>Reply within 2 business days</li>
-          </ul>
-          <p class="cta"><a class="btn ghost small" href="#contact">Request free check</a></p>
-        </article>
+      <div class="grid4">
         <article class="card featured">
-          <span class="tag">Most popular</span>
+          <span class="tag">Entry · Most popular</span>
+          <h3>48-Hour Quick Check</h3>
+          <p class="price">$99 <small>one-time</small></p>
+          <p class="small muted">One page. A real human tests it — in 48 business hours.</p>
+          <ul>
+            <li>1 public page (home, product, pricing, cart or sign-up), desktop + mobile</li>
+            <li>axe-core 4.10.2 + manual keyboard, focus, contrast and ARIA checks</li>
+            <li>Up to 8 WCAG 2.2 AA issues: selectors, measurements, screenshots</li>
+            <li>Copy-paste fix code for every issue + issues CSV</li>
+            <li>3+ real, reproducible issues — or your $99 back</li>
+          </ul>
+          <span class="credit-note">$99 credited toward the $450 Storewide Audit within 14 days.</span>
+          <p class="cta"><a class="btn primary small" href="https://roughangel.gumroad.com/l/48-hour-accessibility-quick-check?utm_source=landing&amp;utm_medium=tier&amp;utm_campaign=quickcheck" rel="noopener">Buy the $99 Quick Check</a></p>
+          <p class="fine" style="margin:6px 0 0">Card payment via Gumroad · intake PDF on purchase</p>
+        </article>
+        <article class="card">
+          <span class="tag">Storewide</span>
           <h3>Storewide Audit</h3>
           <p class="price">$450 <small>fixed</small></p>
           <p class="small muted">For Shopify and other online stores.</p>
@@ -243,9 +258,11 @@
             <li>Delivered in 5 business days</li>
             <li>50% to start, 50% on delivery (PayPal or Payoneer invoice)</li>
           </ul>
-          <p class="cta"><a class="btn primary small" href="mailto:roughangel1004@gmail.com?subject=Storewide%20Audit%20%24450%20%E2%80%94%20request&amp;body=Hi%20RoughAngel%2C%0A%0ASite%20URL%3A%0APlatform%20(Shopify%2C%20etc.)%3A%0APages%20that%20matter%20most%3A%0A%0AThanks!">Request the $450 audit</a></p>
+          <span class="credit-note">Bought a Quick Check? $99 is credited toward this audit within 14 days.</span>
+          <p class="cta"><a class="btn ghost small" href="mailto:roughangel1004@gmail.com?subject=Storewide%20Audit%20%24450%20%E2%80%94%20request&amp;body=Hi%20RoughAngel%2C%0A%0ASite%20URL%3A%0APlatform%20(Shopify%2C%20etc.)%3A%0APages%20that%20matter%20most%3A%0A%0AThanks!">Request the $450 audit</a></p>
         </article>
         <article class="card">
+          <span class="tag">Complete</span>
           <h3>Complete Audit</h3>
           <p class="price">$900 <small>fixed</small></p>
           <p class="small muted">For larger stores and SaaS products.</p>
@@ -256,6 +273,19 @@
             <li>Delivered in 7 business days</li>
           </ul>
           <p class="cta"><a class="btn ghost small" href="mailto:roughangel1004@gmail.com?subject=Complete%20Audit%20%24900%20%E2%80%94%20request&amp;body=Hi%20RoughAngel%2C%0A%0ASite%20URL%3A%0APlatform%3A%0AFlows%20that%20matter%20most%3A%0A%0AThanks!">Request the $900 audit</a></p>
+        </article>
+        <article class="card">
+          <span class="tag">Free</span>
+          <h3>Free 3-issue check</h3>
+          <p class="price">$0</p>
+          <p class="small muted">For a quick, honest look at one key page.</p>
+          <ul>
+            <li>One page of your choice (home, product or pricing)</li>
+            <li>3 real issues with WCAG criterion and evidence</li>
+            <li>No fix code — that's the Quick Check</li>
+            <li>Reply within 2 business days</li>
+          </ul>
+          <p class="cta"><a class="btn ghost small" href="#contact">Request free check</a></p>
         </article>
       </div>
       <div class="grid2" style="margin-top:18px">
@@ -341,8 +371,12 @@
         <p>Not for the audit. We test the public pages the way a customer would. If you later want us involved in fixes, access is your choice and can be removed at any time.</p>
       </details>
       <details>
+        <summary>How is the $99 Quick Check different from the free check?</summary>
+        <p>The free check gives you 3 issues on one page, with no fix code. The $99 48-Hour Quick Check is paid work: we scan the page with axe-core and test it by hand on desktop and mobile, list up to 8 WCAG 2.2 AA issues, and for every one give the exact element, measured value, screenshot and copy-paste fix code, plus an issues CSV — delivered in 48 business hours. If we can’t find at least 3 real, reproducible issues, you get your $99 back, and the full $99 is credited toward the $450 Storewide Audit if you upgrade within 14 days.</p>
+      </details>
+      <details>
         <summary>How do I pay, and what if I am not in the US?</summary>
-        <p>Invoices in USD via PayPal or Payoneer: 50% to start and 50% on delivery. We work with US, UK and EU companies. Reports are in English.</p>
+        <p>The $99 48-Hour Quick Check is paid by card on Gumroad (USD) and starts when you send your page URL. For the $450 and $900 audits we invoice in USD via PayPal or Payoneer: 50% to start and 50% on delivery. We work with US, UK and EU companies. Reports are in English.</p>
       </details>
     </div>
   </section>
