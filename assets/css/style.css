@@ -504,6 +504,21 @@ details.faq-item[open] summary::after { content: "–"; color: var(--accent-stro
 .kit-cta .btn { flex: 0 0 auto; }
 @media (max-width: 640px) { .kit-cta .btn { width: 100%; } }
 
+/* ---------- Tax spreadsheet CTA (Core $19, tax calculators) ---------- */
+.taxsheet-cta-wrap { margin: 34px 0 6px; }
+.taxsheet-cta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: space-between;
+  padding: 24px 26px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 55%, var(--accent-soft-2) 100%);
+  box-shadow: var(--shadow-md);
+}
+.taxsheet-cta-copy { flex: 1 1 340px; min-width: 0; }
+.taxsheet-cta h2 { margin: 10px 0 6px; font-size: clamp(1.2rem, 2.3vw, 1.45rem); }
+.taxsheet-cta p { margin: 0 0 4px; color: var(--text-2); max-width: 660px; }
+.taxsheet-cta .taxsheet-cta-free { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+.taxsheet-cta .btn { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 640px) { .taxsheet-cta .btn { width: 100%; white-space: normal; } }
+
 /* ---------- Related tools ---------- */
 .related { padding: 36px 0 12px; }
 .related-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
