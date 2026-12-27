@@ -55,7 +55,9 @@
   function daysBetween(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
   function isoOf(d) { return d.toISOString().slice(0, 10); }
   function monthName(m) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m]; }
+  function monthShort(m) { return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m]; }
   function prettyDate(d) { return monthName(d.getUTCMonth()) + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
+  function shortDate(d) { return monthShort(d.getUTCMonth()) + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear(); }
 
   function quarterEndExclusive(d) {
     var y = d.getUTCFullYear();
@@ -178,6 +180,7 @@
         index: i + 1,
         due: isoOf(due),
         dueLabel: prettyDate(due),
+        dueShort: shortDate(due),
         period: cfg.periods[i],
         amount: perRounded,
         allocated: R(alloc),
@@ -331,16 +334,15 @@
       var rows = '';
       res.installments.forEach(function (it) {
         rows += '<tr' + (it.status === 'late' ? ' class="late"' : '') + '>' +
-          '<td><strong>' + it.index + (it.index === 1 ? 'st' : it.index === 2 ? 'nd' : it.index === 3 ? 'rd' : 'th') + '</strong> · ' + it.dueLabel + '</td>' +
-          '<td>' + it.period + '</td>' +
+          '<td><strong>' + it.index + (it.index === 1 ? 'st' : it.index === 2 ? 'nd' : it.index === 3 ? 'rd' : 'th') + '</strong> · ' + it.dueShort + '</td>' +
           '<td class="num">' + fmt.usd(it.amount, 2) + '</td>' +
           '<td>' + statusLabel(it) + '</td>' +
           '<td class="num">' + (it.daysLate > 0 ? it.daysLate : '—') + '</td>' +
           '<td class="num">' + (it.penalty > 0 ? fmt.usd(it.penalty, 2) : '—') + '</td></tr>';
       });
       els.schedule.innerHTML =
-        '<div style="overflow-x:auto;margin-top:16px"><table class="mini-table">' +
-        '<thead><tr><th>Payment &amp; due date</th><th>Income period</th><th class="num">Amount</th><th>Status</th><th class="num">Days late</th><th class="num">Est. penalty</th></tr></thead>' +
+        '<div style="overflow-x:auto;margin-top:16px"><table class="mini-table qd-compact">' +
+        '<thead><tr><th>Payment · due date</th><th class="num">Amount</th><th>Status</th><th class="num">Days late</th><th class="num">Est. penalty</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>' +
         '<p class="hint" style="margin-top:8px">' + res.skipNote + '</p>';
 

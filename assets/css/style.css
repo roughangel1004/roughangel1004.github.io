@@ -425,6 +425,9 @@ details.advanced .advanced-body { padding-top: 14px; }
 .mini-table thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 800; }
 .mini-table tr.best td { background: var(--accent-soft); font-weight: 700; }
 .mini-table tr.late td { background: var(--danger-bg); }
+.mini-table.qd-compact th, .mini-table.qd-compact td { padding: 7px 7px; font-size: 0.8rem; }
+.mini-table.qd-compact th { letter-spacing: 0; font-size: 0.68rem; }
+.mini-table.qd-compact td:first-child { white-space: nowrap; }
 .mini-table .yes { color: var(--ok); font-weight: 700; }
 .mini-table .no { color: var(--muted); }
 @media (max-width: 520px) { .stat-grid { grid-template-columns: minmax(0, 1fr); } .eyebrow { font-size: 0.7rem; padding: 5px 10px; letter-spacing: 0.06em; } .hero-home { padding: 44px 0 28px; } }
