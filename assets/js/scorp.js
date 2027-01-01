@@ -136,16 +136,13 @@
     var incomeTaxChange = R(corp.fedTax - llc.fedTax);
     var salaryRatio = res.profit > 0 ? res.salary / res.profit * 100 : 0;
 
-    /* Break-even profit with this salary and cost level */
+    /* Break-even profit with this salary and cost level: always search (in $1,000 steps, at or
+       above the salary) for the lowest profit where the S-corp total cost beats the LLC tax. */
     var breakEven = null;
-    if (savings < 0) {
-      for (var p = Math.max(20000, Math.ceil(Math.max(res.salary, 20000) / 1000) * 1000); p <= 1000000; p += 1000) {
-        var l2 = SC.llcTax(p, filing);
-        var c2 = SC.scorpTax(p, Math.min(res.salary, p), filing);
-        if (l2.totalTax - (c2.totalTax + extraCosts) > 0) { breakEven = p; break; }
-      }
-    } else {
-      breakEven = res.profit;
+    for (var p = Math.max(20000, Math.ceil(Math.max(res.salary, 20000) / 1000) * 1000); p <= 1000000; p += 1000) {
+      var l2 = SC.llcTax(p, filing);
+      var c2 = SC.scorpTax(p, Math.min(res.salary, p), filing);
+      if (l2.totalTax - (c2.totalTax + extraCosts) > 0) { breakEven = p; break; }
     }
 
     res.llc = llc;
