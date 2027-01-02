@@ -430,6 +430,12 @@ details.advanced .advanced-body { padding-top: 14px; }
 .mini-table.qd-compact td:first-child { white-space: nowrap; }
 .mini-table .yes { color: var(--ok); font-weight: 700; }
 .mini-table .no { color: var(--muted); }
+.pf-table { min-width: 0 !important; font-size: 0.84rem; }
+.pf-table th, .pf-table td { padding: 8px 6px; }
+.pf-table th { font-size: 0.66rem; letter-spacing: 0.02em; }
+.pf-table td:first-child, .pf-table th:first-child { white-space: normal; }
+.pf-table td small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted); white-space: normal; line-height: 1.3; }
+.pf-table tr.best td small { color: var(--text-2); }
 @media (max-width: 520px) { .stat-grid { grid-template-columns: minmax(0, 1fr); } .eyebrow { font-size: 0.7rem; padding: 5px 10px; letter-spacing: 0.06em; } .hero-home { padding: 44px 0 28px; } }
 
 /* ---------- Prose / content sections ---------- */
